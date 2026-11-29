@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Yannis 🍦</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  min-height:100vh;
+  font-family: Georgia, serif;
+  background:linear-gradient(145deg,#fff9ef,#fce8e7,#fff3df);
+  color:#795b50;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+.container {
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:35px 20px;
+}
+
+.tag {
+  letter-spacing:4px;
+  font:11px Arial,sans-serif;
+  color:#b68c80;
+  margin-bottom:22px;
+}
+
+h1 {
+  font-size:clamp(42px,10vw,76px);
+  color:#a87972;
+  font-weight:normal;
+  line-height:1.1;
+}
+
+.subtitle {
+  font:14px Arial,sans-serif;
+  letter-spacing:2px;
+  margin:17px 0;
+  color:#ad8d7c;
+}
+
+.cake {
+  font-size:100px;
+  margin:20px 0;
+  animation:bounce 2s infinite;
+}
+
+@keyframes bounce {
+  50% { transform:translateY(-10px); }
+}
+
+.message {
+  max-width:440px;
+  line-height:1.9;
+  font-size:17px;
+  margin:15px auto 25px;
+}
+
+button {
+  border:none;
+  background:#b98782;
+  color:white;
+  padding:15px 30px;
+  border-radius:30px;
+  font-size:14px;
+  cursor:pointer;
+  transition:.3s;
+  box-shadow:0 5px 20px #b9878240;
+}
+
+button:hover { transform:scale(1.06); }
+
+#surprise {
+  display:none;
+  max-width:440px;
+  margin-top:30px;
+  padding:28px;
+  background:#fffaf3;
+  border:1px solid #ead8c9;
+  border-radius:20px;
+  line-height:1.9;
+  animation:appear 1s ease;
+}
+
+@keyframes appear {
+  from { opacity:0; transform:translateY(20px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.footer {
+  margin-top:35px;
+  font:12px Arial,sans-serif;
+  color:#b99d91;
+  letter-spacing:2px;
+}
+
+.flower {
+  position:fixed;
+  top:-30px;
+  pointer-events:none;
+  animation:fall linear forwards;
+  z-index:5;
+}
+
+@keyframes fall {
+  to { transform:translateY(110vh) rotate(360deg); opacity:0; }
+}
+
+.small { font-size:13px; color:#aa8b7c; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <div class="tag">A LITTLE SOMETHING FOR YOU ♡</div>
+
+  <h1>Happy Birthday<br>Yannis!</h1>
+
+  <div class="subtitle">A DAY AS SWEET AS VANILLA 🍦</div>
+
+  <div class="cake">🎂</div>
+
+  <p class="message">
+    Today is all about you!<br>
+    I hope your day is filled with happiness,
+    beautiful little moments, laughter
+    and everything that makes you smile.
+  </p>
+
+  <p class="small">Someone has a little surprise for you...</p>
+
+  <br>
+
+  <button onclick="openGift()">Open your little gift 🎁</button>
+
+  <div id="surprise">
+    <div style="font-size:45px">🍦🌷🤍</div>
+    <h2 style="font-weight:normal;margin:12px">
+      Dear Yannis,
+    </h2>
+    <p>
+      Happy Birthday!! ♡
+      <br><br>
+      May your new year of life be as sweet as
+      vanilla, as lovely as a field of flowers,
+      and as beautiful as your favourite little things.
+      <br><br>
+      Keep smiling, keep being yourself,
+      and never run out of reasons to be happy.
+      <br><br>
+      Sending you lots of good wishes all the way
+      from India to Canada! 🇮🇳🤍🇨🇦
+      <br><br>
+      <b>Have the sweetest birthday ever! 🎀</b>
+    </p>
+  </div>
+
+  <div class="footer">
+    MADE WITH A LITTLE EXTRA SWEETNESS ♡
+  </div>
+
+</div>
+
+<script>
+function openGift() {
+  document.getElementById("surprise").style.display="block";
+  document.querySelector("button").innerText="A little happiness for you ♡";
+
+  for(let i=0;i<45;i++) {
+    let el=document.createElement("div");
+    el.className="flower";
+    el.innerText=["🤍","🌸","✨","♡","🍦"][Math.floor(Math.random()*5)];
+    el.style.left=Math.random()*100+"vw";
+    el.style.animationDuration=(3+Math.random()*4)+"s";
+    el.style.fontSize=(15+Math.random()*20)+"px";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),7000);
+  }
+}
+</script>
+
+</body>
+</html>
